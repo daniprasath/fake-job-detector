@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Job Detector</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 15px; background: #f4f6f8; }
+  h1 { color: #1a3c6e; }
+  textarea, input { width: 100%; padding: 10px; margin: 6px 0 14px; box-sizing: border-box; border: 1px solid #bbb; border-radius: 6px; font-size: 16px; }
+  textarea { height: 160px; }
+  button { background: #1a3c6e; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+  .card { margin-top: 25px; padding: 20px; border-radius: 8px; background: white; border-left: 8px solid; }
+  .FAKE { border-color: #d32f2f; } .SUSPICIOUS { border-color: #f9a825; } .LIKELY { border-color: #2e7d32; }
+  .risk { font-size: 34px; font-weight: bold; }
+  .note { margin-top: 30px; font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+  <h1>Fake Job Detector</h1>
+  <p>Job posting-a paste pannunga, scam-a nu check pannalam.</p>
+
+  <form method="POST">
+    <label>Job description</label>
+    <textarea name="text" required></textarea>
+    <label>HR email (optional)</label>
+    <input name="email" placeholder="hr@company.com">
+    <label>Apply link (optional)</label>
+    <input name="url" placeholder="http://...">
+    <button type="submit">Check</button>
+  </form>
+
+  {% if error %}
+  <div class="card FAKE"><b>{{ error }}</b></div>
+  {% endif %}
+
+  {% if result %}
+  <div class="card {{ result.label.split()[0] }}">
+    <div class="risk">{{ result.risk }}% risk: {{ result.label }}</div>
+    <p>ML model score: {{ result.ml_prob }}%</p>
+    {% if result.reasons %}
+      <b>Reasons:</b>
+      <ul>{% for r in result.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+    {% else %}
+      <p>No suspicious signs found.</p>
+    {% endif %}
+    <p><i>Safety tip: Job ku edhuvum panam kudukkaadheenga. Aadhaar/PAN details official offer-ku munnadi share pannaadheenga.</i></p>
+  </div>
+  {% endif %}
+
+  <p class="note">
+    This tool gives an estimate only, not a guarantee. Always verify the company
+    on its official website. Never pay money for a job. Your text is not stored.
+  </p>
+</body>
+</html>
