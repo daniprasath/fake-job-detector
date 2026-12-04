@@ -1,6 +1,10 @@
 import pandas as pd
 import re
-
+import os
+path = "data/fake_job_postings.csv"
+if not os.path.exists(path):
+    path = "data/fake_job_postings.zip"
+df = pd.read_csv(path)
 df = pd.read_csv("data/fake_job_postings.csv")
 
 # Text columns-a onna serkkanum
